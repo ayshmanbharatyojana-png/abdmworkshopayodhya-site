@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3565">
+  <title>ABDM Workshop Ayodhya | Ayodhya Health Department</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; min-height: 100%; background: #eef3f9; font-family: Arial, sans-serif; }
+    .loading {
+      position: fixed; inset: 0; display: grid; place-items: center;
+      color: #15385f; background: #f4f7fb; z-index: 1;
+      font-size: 15px; text-align: center; padding: 24px;
+    }
+    .loading strong { display: block; font-size: 20px; margin-bottom: 8px; }
+    iframe {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      border: 0; display: block; background: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="loading" id="loading">
+    <div><strong>ABDM Workshop Ayodhya</strong>Loading participant portal…</div>
+  </div>
+
+  <iframe
+    id="workshopPortal"
+    title="ABDM Workshop Ayodhya participant portal"
+    src="https://script.google.com/macros/s/AKfycbxdH5Q-0sm6O7NF5fXGmWsWPsKu03quVClLuBuTnJ7UfEXYMcmVbre0fhnzmOgVealF3w/exec"
+    allow="clipboard-read; clipboard-write"
+    referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
+
+  <script>
+    const frame = document.getElementById('workshopPortal');
+    const loading = document.getElementById('loading');
+    frame.addEventListener('load', () => { loading.style.display = 'none'; });
+    window.setTimeout(() => { loading.style.display = 'none'; }, 12000);
+  </script>
+</body>
+</html>
